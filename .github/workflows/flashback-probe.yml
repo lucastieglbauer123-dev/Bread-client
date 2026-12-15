@@ -1,6 +1,7 @@
 name: Flashback probe
 on:
-  workflow_dispatch:
+  push:
+    branches: ['arena/**']
 jobs:
   probe:
     runs-on: ubuntu-24.04
