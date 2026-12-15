@@ -12,12 +12,12 @@ jobs:
     name: Probe
     runs-on: ubuntu-latest
     steps:
-      - name: Write artifact
+      - name: Write summary
         run: |
-          mkdir -p probe
-          echo "bread-replay-artifact-probe" > probe/probe.txt
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: probe
+          echo "## Probe summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "probe-token-ABCDEF-12345" >> "$GITHUB_STEP_SUMMARY"
+          echo "Compile failed at Foo.java:42: cannot find symbol" >> "$GITHUB_STEP_SUMMARY"
+      - name: Annotation
+        run: |
+          echo "::error title=Probe Error::annotation-token-XYZ-777"
+          exit 1
