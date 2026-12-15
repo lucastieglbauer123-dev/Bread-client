@@ -1,0 +1,23 @@
+name: Flashback artifact probe
+
+on:
+  push:
+    branches:
+      - arena/149e068b-bread-client
+    paths:
+      - .github/workflows/flashback-artifact-probe.yml
+
+jobs:
+  probe:
+    name: Probe
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write artifact
+        run: |
+          mkdir -p probe
+          echo "bread-replay-artifact-probe" > probe/probe.txt
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe
