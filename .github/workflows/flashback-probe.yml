@@ -1,0 +1,26 @@
+name: Flashback probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Probe environment
+        run: |
+          echo "java: $(java -version 2>&1 | tr '\n' ' ')"
+          echo "node: $(node -v)"
+          echo "probe-ok"
+      - name: Write probe result to branch
+        run: |
+          git config user.name "bread-ci-bot"
+          git config user.email "bread-ci-bot@users.noreply.github.com"
+          git checkout -B flashback-ci-probe
+          mkdir -p .ci-probe
+          date -u +%FT%TZ > .ci-probe/probe.txt
+          git add .ci-probe/probe.txt
+          git commit -m "ci: probe result"
+          git push origin flashback-ci-probe --force
